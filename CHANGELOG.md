@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [1.3.0] - 2026-12-29
+
+### Added
+- Daily energy totals (kWh, two decimals) shown in a column next to the Production gauge: production, grid withdrawal (↓), grid feed-in (↑) and consumption (production + withdrawal − feed-in).
+- `node_helper` stores the start-of-day meter readings in `daily.json` (git-ignored) and resets them at midnight or when the Shelly counters restart.
+
+### Changed
+- Gauge arcs drawn as SVG paths with colour gradient, soft glow and a bright tip marker at the current value.
+- Smooth transitions: arcs, tip markers and numeric values animate to each new reading.
+- Flow lines now show round moving particles instead of dashes, rendered on a separate SVG layer so the animation does not repaint the gauges (CPU usage unchanged on Raspberry Pi 4).
+- More compact layout: lower gauges moved up and module height reduced by about 45 px; gauge size unchanged.
+- Thinner, less saturated voltage bar; the indicator and label glow with the colour of the current position.
+- Voltage label unit changed from `v` to `V`.
+
+### Chore
+- Added `.gitattributes` and normalized line endings to LF.
+- Added browser animation globals to `eslint.config.cjs`.
+
+---
+
 ## [1.2.0] - 2026-03-27
 
 ### Changed

@@ -12,99 +12,125 @@
 
 /* ── Voltage bar ──────────────────────────────────────────── */
 .voltage-bar-container {
-  width: 100%;
+  width: 92%;
   position: relative;
-  margin-top: 24px;    /* reduced: label is now 24px above the bar */
-  margin-bottom: 2px;
+  margin-top: 26px;
+  margin-bottom: 4px;
 }
 
 .voltage-bar {
   position: relative;
-  height: 8px;
+  height: 4px;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 2px;
   overflow: visible;
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.6);
+  background: rgba(255, 255, 255, 0.05);
 }
 
+/* Stessi colori di VOLTAGE_STOPS in MMM-ShellyEMMeter.js */
 .voltage-gradient {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: linear-gradient(
     to right,
-    #ff0000 0%,
-    #ffff00 25%,
-    #00ff00 50%,
-    #ffff00 75%,
-    #ff0000 100%
+    rgb(229,  83,  61)   0%,
+    rgb(232, 180,  58)  25%,
+    rgb( 60, 207, 110)  50%,
+    rgb(232, 180,  58)  75%,
+    rgb(229,  83,  61) 100%
   );
-  border-radius: 4px;
-  box-shadow: 0 0 8px rgba(255,255,255,0.12);
+  border-radius: 2px;
+  opacity: 0.75;
 }
 
 .voltage-indicator {
+  --vcolor: #fff;
   position: absolute;
   top: 50%;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   background: #fff;
+  border: 2px solid var(--vcolor);
   border-radius: 50%;
   z-index: 4;
   transform: translate(-50%, -50%);
-  box-shadow: none;
-  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px 1px var(--vcolor);
+  transition: left         0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.8s ease,
+              box-shadow   0.8s ease;
 }
 
 .voltage-value {
+  --vcolor: #fff;
   position: absolute;
-  top: -24px;
+  top: -26px;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.85);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: bold;
+  background: rgba(0, 0, 0, 0.9);
+  color: #e8e8e8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 14px;
   padding: 1px 7px;
-  border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 6px -1px var(--vcolor);
   white-space: nowrap;
   z-index: 6;
   text-shadow: none;
-  transition: left        0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.5s ease;
-}
-
-/* Connecting arrow pointing down to the indicator */
-.voltage-value::after {
-  content: '';
-  position: absolute;
-  bottom: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 13px solid rgba(0, 0, 0, 0.85);
+  transition: left         0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.8s ease,
+              box-shadow   0.8s ease;
 }
 
 
 /* ── Triangle SVG ─────────────────────────────────────────── */
+.shellyEM-svg-stack {
+  position: relative;
+  width:  280px;
+  height: 228px;
+}
+
 .shellyEM-triangle-svg {
   width:  280px;
-  height: 258px;
+  height: 228px;
   display: block;
   overflow: visible;
 }
 
+/* Livello particelle: sovrapposto e su un layer di composizione proprio */
+.shellyEM-flow-layer {
+  position: absolute;
+  inset: 0;
+  width:  280px;
+  height: 228px;
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* Connection lines */
 .conn-line {
-  stroke: #2e2e2e;
+  stroke: #1c1c1c;
   stroke-width: 2;
   stroke-linecap: round;
 }
 
-/* Center hub */
-.center-dot {
-  fill: #444;
+/* ── Gauge arcs ───────────────────────────────────────────── */
+.gauge-arc {
+  transition: stroke-dasharray  0.9s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity           0.4s ease;
+}
+
+/* Punto luminoso in cima all'arco: ruota attorno al centro del gauge */
+.gauge-tip {
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity   0.4s ease;
+}
+
+.gauge-tip-dot {
+  fill: #ffffff;
 }
 
 /* ── Gauge text ───────────────────────────────────────────── */
@@ -113,6 +139,7 @@
   font-size: 38px;
   font-weight: bold;
   font-family: inherit;
+  transition: fill 0.6s ease;
 }
 
 .gauge-unit {
@@ -129,14 +156,19 @@
   letter-spacing: 0.5px;
 }
 
-/* ── Flow animation ───────────────────────────────────────── */
+/* ── Center node ──────────────────────────────────────────── */
+.center-dot {
+  fill: #3a3a3a;
+}
+
+/* ── Flow particles ───────────────────────────────────────── */
 .flow-line {
-  stroke-width: 2.5;
-  stroke-dasharray: 6 10;   /* dot=6px, gap=10px, period=16px */
+  stroke-width: 4;
+  stroke-dasharray: 0.1 11.9;   /* puntini tondi ogni 12px */
   stroke-linecap: round;
   fill: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s ease, stroke 0.6s ease;
 }
 
 .flow-line.flow-active {
@@ -145,12 +177,40 @@
 }
 
 /* Colour per flow type */
-.flow-prod     { stroke: #f0a500; }
+.flow-prod     { stroke: #ffc94d; }
 .flow-cons     { stroke: #4a9eff; }
-.flow-grid-in  { stroke: #ff4444; }
-.flow-grid-out { stroke: #00cc44; }
+.flow-grid-in  { stroke: #ff5a5a; }
+.flow-grid-out { stroke: #3dff7f; }
 
 @keyframes flow-dots {
-  to { stroke-dashoffset: -16; }
+  to { stroke-dashoffset: -12; }
 }
 
+/* ── Totali giornalieri (colonna SVG a destra della produzione) ── */
+.tot-label {
+  fill: #666;
+  font-size: 9px;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.tot-icon {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+.tot-val {
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.tot-arrow {
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.tot-prod { fill: #f0a500; }
+.tot-cons { fill: #4a9eff; }
+.tot-imp  { fill: #ff5a5a; }
+.tot-exp  { fill: #3ddc84; }
