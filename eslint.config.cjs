@@ -35,6 +35,9 @@ module.exports = [
         Module:          "readonly",
         Log:             "readonly",
         document:        "readonly",
+        performance:          "readonly",
+        requestAnimationFrame: "readonly",
+        cancelAnimationFrame:  "readonly",
         ihtml:           "writable"
       }
     },
