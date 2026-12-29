@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [1.3.1] - 2026-12-29
+
+### Changed
+- Default `maxProduction` / `maxGrid` set to 1500 W / 3300 W, matching README and `config.sample.js`.
+- Daily totals header translated through MagicMirror translations (`translations/en.json`, `translations/it.json`).
+
+### Docs
+- README updated with the new UI, daily totals and v1.3.0 screenshot.
+- Removed old screenshots (`Production_v1.1.0.png`, `Production_v1.2.0.png`).
+
+---
+
 ## [1.3.0] - 2026-12-29
 
 ### Added
