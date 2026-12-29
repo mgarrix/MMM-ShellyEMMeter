@@ -52,8 +52,8 @@ Module.register("MMM-ShellyEMMeter", {
 
   defaults: {
     message: "Please setup config.js",
-    maxProduction: 4600,   // W
-    maxGrid:       4600,   // W
+    maxProduction: 1500,   // W
+    maxGrid:       3300,   // W
   },
 
   // ─── Lifecycle ────────────────────────────────────────────────────────────
@@ -74,6 +74,13 @@ Module.register("MMM-ShellyEMMeter", {
   loaded (callback) {
     Log.log(`${this.name} is loaded!`);
     callback();
+  },
+
+  getTranslations () {
+    return {
+      en: "translations/en.json",
+      it: "translations/it.json",
+    };
   },
 
   getStyles () {
@@ -475,7 +482,7 @@ Module.register("MMM-ShellyEMMeter", {
       `<text x="${t.x + 22}" y="${row(i)}" class="tot-arrow ${cls}">${sym}</text>`;
     return `
       <g class="shellyem-totals">
-        <text x="${t.x}" y="${t.y0}" class="tot-label">OGGI · kWh</text>
+        <text x="${t.x}" y="${t.y0}" class="tot-label">${this.translate("TODAY").toUpperCase()} · kWh</text>
         ${ico(iconProd, 0)}${val("shellyem-tot-prod", "tot-prod", d?.prod, 0)}
         ${ico(iconGrid, 1)}${arrow("↓", "tot-imp", 1)}${val("shellyem-tot-imp", "tot-imp", d?.imp, 1)}
         ${arrow("↑", "tot-exp", 2)}${val("shellyem-tot-exp", "tot-exp", d?.exp, 2)}

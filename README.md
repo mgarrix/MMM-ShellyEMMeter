@@ -65,13 +65,45 @@ Include this in your config.js file:
 | `maxProduction` | `1500`       | Peak photovoltaic power (W). Sets the full-scale of the **Production** gauge arc. |
 | `maxGrid` | `3300`       | Maximum grid power (W). Sets the full-scale of the **Grid** gauge arc. |
 
+The full-scale of the **Consumption** gauge is `maxProduction + maxGrid`. Set both options to match your installation.
+
 ## Visual features
 
-The module renders a triangle layout with three circular gauges (Production, Consumption, Grid) connected by animated flow lines.
+The module renders a triangle layout with three circular gauges connected by animated power flows:
+
+- **Production** (amber): photovoltaic power.
+- **Consumption** (blue/red): household power. The arc is split into the share covered by solar (blue) and the share drawn from the grid (red).
+- **Grid** (green/red): green when feeding into the grid, red when drawing from it.
+
+Visual details:
+
+- Gauge arcs with a colour gradient, a soft glow and a bright marker at the current value.
+- Arcs, markers and numbers move smoothly to each new reading.
+- Moving particles show the direction of the energy flow (production → home, grid ↔ home). They move faster as power increases.
+- Voltage bar at the top, showing mains voltage within the configured range; the indicator takes the colour of its position (green at nominal, yellow/red towards the limits).
+
+## Daily totals
+
+A column next to the Production gauge shows today's energy in kWh:
+
+| Row | Colour | Meaning |
+|---|---|---|
+| Solar panel icon | amber | Energy produced |
+| Grid icon ↓ | red | Energy drawn from the grid |
+| ↑ | green | Energy fed into the grid |
+| Home icon | blue | Energy consumed (produced + drawn − fed in) |
+
+The Shelly EM only exposes cumulative counters. The module saves the readings at the start of the day in `daily.json`, inside the module folder, and shows the difference.
+
+- The totals reset at midnight (MagicMirror server local time).
+- On the first day after installation, the totals start from when the module first runs.
+- If the Shelly counters restart (e.g. after a Shelly reboot), the totals restart from that moment.
+- The module folder must be writable by the MagicMirror process. `daily.json` is ignored by git.
+- The column header follows the MagicMirror `language` setting (English and Italian included, in `translations/`).
 
 ## Screenshot
 
-![shelly-EM screen](screenshot/Production_v1.2.0.png)
+![shelly-EM screen](screenshot/Production_v1.3.0.png)
 
 ## Installing
 
@@ -87,3 +119,12 @@ Check out the `config.sample.js` in the module directory. Copy the content to yo
 
 
 Restart MagicMirror and enjoy.
+
+## Updating
+
+```bash
+cd mounts/modules/MMM-ShellyEMMeter
+git pull
+```
+
+Then restart MagicMirror. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
